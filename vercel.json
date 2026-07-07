@@ -1,0 +1,4 @@
+{
+  "buildCommand": "cd rc-car-controller && npm install && npm run build",
+  "outputDirectory": "rc-car-controller/dist"
+}
