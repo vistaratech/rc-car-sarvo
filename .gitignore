@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+rc-car-controller/node_modules/
+
+# Production build outputs
+dist/
+rc-car-controller/dist/
+
+# Local env files
+.env*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

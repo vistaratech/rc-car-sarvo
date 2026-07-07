@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Bluetooth RC Car Controller — drive your ESP32-C3 RC car from the browser" />
+  <title>RC Car Controller</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== Header ===== -->
+    <header class="header">
+      <div class="brand">
+        <h1 class="brand-title">RC CAR</h1>
+        <span class="brand-sub">Bluetooth Control</span>
+      </div>
+      <button class="connect-btn" id="connect-btn" type="button">
+        <svg class="bt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/>
+        </svg>
+        <span id="connect-text">Connect</span>
+      </button>
+    </header>
+
+    <!-- ===== Status ===== -->
+    <div class="status-bar">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-text" id="status-text">Not connected</span>
+    </div>
+
+    <!-- ===== Main ===== -->
+    <main class="main">
+
+      <!-- D-Pad Controller -->
+      <div class="controller" id="controller">
+        <!-- Circular base ring (decorative) -->
+        <div class="controller-ring"></div>
+
+        <!-- D-Pad grid -->
+        <div class="dpad">
+          <div class="dpad-cell"></div>
+          <button class="dpad-btn" data-dir="1" id="btn-up" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26">
+              <path d="M12 4l-8 8h5v8h6v-8h5z"/>
+            </svg>
+            <span class="dpad-lbl">FWD</span>
+          </button>
+          <div class="dpad-cell"></div>
+
+          <button class="dpad-btn" data-dir="3" id="btn-left" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26">
+              <path d="M4 12l8-8v5h8v6h-8v5z"/>
+            </svg>
+          </button>
+          <div class="dpad-knob" id="dpad-knob">
+            <div class="knob-inner"></div>
+          </div>
+          <button class="dpad-btn" data-dir="4" id="btn-right" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26">
+              <path d="M20 12l-8-8v5H4v6h8v5z"/>
+            </svg>
+          </button>
+
+          <div class="dpad-cell"></div>
+          <button class="dpad-btn" data-dir="2" id="btn-down" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26">
+              <path d="M12 20l8-8h-5V4H9v8H4z"/>
+            </svg>
+            <span class="dpad-lbl">REV</span>
+          </button>
+          <div class="dpad-cell"></div>
+        </div>
+      </div>
+
+      <!-- Speed slider -->
+      <div class="speed-section">
+        <div class="speed-header">
+          <span class="speed-label">SPEED</span>
+          <span class="speed-val" id="speed-val">80<span class="speed-unit">%</span></span>
+        </div>
+        <input type="range" id="speed-slider" min="10" max="100" value="80" />
+      </div>
+
+      <!-- Telemetry -->
+      <div class="telemetry">
+        <div class="tel-card">
+          <div class="tel-label">DIRECTION</div>
+          <div class="tel-value" id="tel-dir">—</div>
+        </div>
+        <div class="tel-card">
+          <div class="tel-label">SPEED</div>
+          <div class="tel-value" id="tel-speed">0<span class="tel-unit">%</span></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <button class="stop-btn" id="stop-btn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <rect x="4" y="4" width="16" height="16" rx="2"/>
+        </svg>
+        EMERGENCY STOP
+      </button>
+      <p class="footer-hint">Arrow keys / W A S D &nbsp;•&nbsp; Space = stop</p>
+    </footer>
+
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
